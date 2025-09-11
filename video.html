@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png"
+        href="https://e498a082ca28bbac8a18834ec0c08519.cdn.bubble.io/cdn-cgi/image/w=96,h=110,f=auto,dpr=1,fit=contain/f1736072044438x757631241998272300/Asset%201%408x.png">
+    <title>Xem video</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .iframe-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin: 20px auto;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Tạo khung 16:9 bằng padding-top */
+        .iframe-wrap::before {
+            content: "";
+            display: block;
+            padding-top: 56.25%;
+            /* 16:9 = 9/16 = 0.5625 */
+        }
+
+        .iframe-wrap iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+
+        /* Loader overlay */
+        .loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #fff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h2 id="videoTitle"></h2>
+    <div class="iframe-wrap">
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            Đang tải video...
+        </div>
+        <div id="videoContainer"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        // Lấy id từ URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoId = parseInt(urlParams.get("id"));
+
+        // Tìm video trong data.js
+        const video = data.find(v => v.id === videoId);
+
+        if (video) {
+            document.getElementById("videoTitle").innerText = video.name;
+
+            // Tạo iframe
+            const iframe = document.createElement("iframe");
+            iframe.src = video.link;
+            iframe.allowFullscreen = true;
+
+            // Khi iframe load xong thì ẩn loader
+            iframe.onload = () => {
+                document.getElementById("loader").style.display = "none";
+            };
+
+            document.getElementById("videoContainer").appendChild(iframe);
+        } else {
+            document.getElementById("videoContainer").innerHTML = "<p>Không tìm thấy video!</p>";
+            document.getElementById("loader").style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

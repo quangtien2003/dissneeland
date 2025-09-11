@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANG CHỦ</title>
+    <link rel="icon" type="image/png"
+        href="https://e498a082ca28bbac8a18834ec0c08519.cdn.bubble.io/cdn-cgi/image/w=96,h=110,f=auto,dpr=1,fit=contain/f1736072044438x757631241998272300/Asset%201%408x.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation bên trái -->
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <a style="color: red; font-weight: 500;" href="index.html">
+                    <li>TẤT CẢ</li>
+                </a>
+                <a href="diss.html">
+                    <li>DISSNEELAND</li>
+                </a>
+                <a href="bar_tenders.html">
+                    <li>BAR TENDER</li>
+                </a>
+                <a href="var_tenders.html">
+                    <li>VAR TENDER</li>
+                </a>
+                <a href="one_roundner.html">
+                    <li>ONE ROUNDER</li>
+                </a>
+            </ul>
+        </nav>
+
+        <!-- Nội dung bên phải -->
+        <main class="content" id="video-list">
+
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+        const container = document.getElementById("video-list");
+
+        // danh sách ID muốn hiển thị
+        const allowedIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50];
+
+        // lọc data chỉ lấy video có id trong danh sách
+        const filteredData = data.filter(item => allowedIds.includes(item.id));
+
+        // render ra giao diện
+        filteredData.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "video-card";
+            card.innerHTML = `
+      <a href="video.html?id=${item.id}">
+        <div class="thumbnail-wrapper">
+          <img src="${item.image}" alt="${item.name}">
+          <span class="duration">${item.duration}</span>
+        </div>
+        <h3>${item.name}</h3>
+      </a>
+    `;
+            container.appendChild(card);
+        });
+    </script>
+</body>
+
+</html>
