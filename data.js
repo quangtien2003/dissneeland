@@ -373,14 +373,14 @@ const data = [
     "id": 51,
     "name": "Vartender - Linh Thộn vs Sawpaing| battle rap",
     "image": "https://i.ytimg.com/vi/2_9OrBjcItk/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC2XDwB6OklsY-gqnake_en_r0R9A",
-    "link": "https://mega.nz/file/vngzXAZI#-vb3VrEpUhUO1xtb-GYpvHe0ZqNHJiFuPxUhqGyQkik",
+    "link": "https://mega.nz/embed/vngzXAZI#-vb3VrEpUhUO1xtb-GYpvHe0ZqNHJiFuPxUhqGyQkik",
     "duration": "09:41",
   },
     {
     "id": 52,
     "name": "Vartender - CM Quân vs Tiến Tiền Tỉ",
     "image": "https://i.ytimg.com/vi/S6gyFqshZoo/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD-HK7hqP5iqUMGWBO-dWxkqO1jYA",
-    "link": "https://mega.nz/file/vngzXAZI#-vb3VrEpUhUO1xtb-GYpvHe0ZqNHJiFuPxUhqGyQkik",
+    "link": "https://mega.nz/embed/vngzXAZI#-vb3VrEpUhUO1xtb-GYpvHe0ZqNHJiFuPxUhqGyQkik",
     "duration": "13:54",
   },
 ];
