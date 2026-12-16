@@ -380,7 +380,7 @@ const data = [
     "id": 52,
     "name": "Vartender - CM Quân vs Tiến Tiền Tỉ",
     "image": "https://i.ytimg.com/vi/S6gyFqshZoo/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLD-HK7hqP5iqUMGWBO-dWxkqO1jYA",
-    "link": "https://mega.nz/embed/vngzXAZI#-vb3VrEpUhUO1xtb-GYpvHe0ZqNHJiFuPxUhqGyQkik",
+    "link": "https://mega.nz/embed/6ugUyaQL#MLup-0Ql2aJB4mUS1DW2UbowAevM2cu2-XFhz8gqXes",
     "duration": "13:54",
   },
 ];
